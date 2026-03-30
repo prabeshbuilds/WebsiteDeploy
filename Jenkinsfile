@@ -7,11 +7,14 @@ pipeline {
 
     stages {
 
-        stage('Checkout') {
+         stage('Checkout') {
             steps {
-                git branch: 'main', url: 'https://github.com/prabeshbuilds/my-personal-website.git'
+                git branch: 'main',
+                    url: 'https://github.com/prabeshbuilds/WebsiteDeploy.git',
+                    credentialsId: 'github-pat'
             }
         }
+
 
         stage('Cleanup Old Containers') {
             steps {
